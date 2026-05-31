@@ -1,0 +1,29 @@
+{
+  "name": "@skill-hub/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "prebuild": "npm run build -w @skill-hub/shared",
+    "build": "tsc -p tsconfig.json && vite build",
+    "pretypecheck": "npm run build -w @skill-hub/shared",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src && npm run typecheck",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@skill-hub/shared": "0.1.0",
+    "@vitejs/plugin-react": "4.2.1",
+    "lucide-react": "0.468.0",
+    "monaco-editor": "^0.55.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "vite": "5.2.14"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "typescript": "5.4.5"
+  }
+}
