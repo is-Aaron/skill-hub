@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skill Hub 详细原型说明</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #f4f6f8;
+        color: #17212d;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+      }
+
+      main {
+        max-width: 880px;
+        border: 1px solid #d7e0ea;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 24px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 22px;
+      }
+
+      p,
+      li {
+        color: #536273;
+        line-height: 1.7;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>详细原型系列已下线</h1>
+      <p>
+        首版不再拆出复杂的详情、助手、资源、权限和部署页面。最终页面形态以
+        interactive-prototype.html 为准。
+      </p>
+      <ul>
+        <li>保留 Skill 中心、文件工作区两个主入口。</li>
+        <li>版本比较、回滚确认和 Agent View 都留在文件工作区内。</li>
+        <li>发布链路必须经过草稿、Diff、校验和用户确认。</li>
+        <li>Agent 默认只读，只能读取已发布版本的 Agent View 和资源清单。</li>
+        <li>Docker 快速部署保留为工程能力和文档，不再进入 UI 原型导航。</li>
+      </ul>
+    </main>
+  </body>
+</html>

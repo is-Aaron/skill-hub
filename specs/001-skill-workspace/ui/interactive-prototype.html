@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skill Hub 主 UI 原型</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #eef2f6;
+        --nav: #111923;
+        --nav-2: #172231;
+        --surface: #ffffff;
+        --surface-2: #f7f9fc;
+        --surface-3: #edf3fa;
+        --line: #d7e0ea;
+        --line-strong: #afbdcb;
+        --text: #17212d;
+        --muted: #667789;
+        --muted-2: #8b98a6;
+        --blue: #2563eb;
+        --blue-soft: #eaf2ff;
+        --green: #15803d;
+        --green-soft: #ecf9f1;
+        --amber: #b7791f;
+        --amber-soft: #fff7e3;
+        --red: #c2410c;
+        --red-soft: #fff1eb;
+        --code: #101820;
+        --code-2: #182331;
+        --code-line: #324152;
+        --radius: 8px;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .app {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+
+      .sidebar {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        background: var(--nav);
+        color: #dbe6f2;
+        padding: 16px 12px;
+      }
+
+      .brand {
+        padding: 2px 6px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .brand strong {
+        display: block;
+        font-size: 15px;
+      }
+
+      .brand span {
+        display: block;
+        margin-top: 4px;
+        color: #98a8b8;
+        font-size: 12px;
+      }
+
+      .nav {
+        display: grid;
+        gap: 6px;
+      }
+
+      .nav-label {
+        margin: 8px 8px 4px;
+        color: #8495a8;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .nav-btn {
+        height: 38px;
+        border: 0;
+        border-radius: 7px;
+        padding: 0 10px;
+        background: transparent;
+        color: #cbd7e5;
+        text-align: left;
+        font-size: 13px;
+      }
+
+      .nav-btn.active {
+        background: rgba(96, 165, 250, 0.18);
+        color: #ffffff;
+      }
+
+      .sidebar-note {
+        margin-top: auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 12px 8px 0;
+        color: #99a9b9;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .main {
+        min-width: 0;
+        display: grid;
+        grid-template-rows: 58px minmax(0, 1fr);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 0 22px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .search {
+        width: min(540px, 46vw);
+        height: 34px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 0 12px;
+        background: var(--surface-2);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .actions,
+      .row-actions,
+      .tabs,
+      .status-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        min-height: 34px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 0 12px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 13px;
+      }
+
+      .btn.primary {
+        border-color: var(--blue);
+        background: var(--blue);
+        color: #ffffff;
+      }
+
+      .btn:disabled {
+        cursor: not-allowed;
+        color: var(--muted-2);
+        background: var(--surface-2);
+      }
+
+      .page {
+        display: none;
+        min-width: 0;
+        padding: 20px 22px;
+      }
+
+      .page.active {
+        display: block;
+      }
+
+      .page-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 22px;
+        line-height: 1.25;
+      }
+
+      h2 {
+        font-size: 16px;
+      }
+
+      h3 {
+        font-size: 14px;
+      }
+
+      .subtle {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .layout-2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(330px, 0.75fr);
+        gap: 14px;
+      }
+
+      .panel {
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      .panel-head {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--line);
+        padding: 10px 12px;
+      }
+
+      .panel-body {
+        padding: 12px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 10px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--muted);
+        background: var(--surface-2);
+        font-weight: 600;
+      }
+
+      tr.selected {
+        background: var(--blue-soft);
+      }
+
+      .badge,
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 22px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        padding: 0 8px;
+        color: var(--muted);
+        background: var(--surface-2);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .pill.good,
+      .badge.good {
+        border-color: #b7e4c6;
+        background: var(--green-soft);
+        color: var(--green);
+      }
+
+      .pill.warn,
+      .badge.warn {
+        border-color: #f0d796;
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+
+      .pill.bad,
+      .badge.bad {
+        border-color: #f1b99f;
+        background: var(--red-soft);
+        color: var(--red);
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: var(--surface-2);
+        padding: 10px;
+      }
+
+      .metric span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 5px;
+        font-size: 18px;
+      }
+
+      .workspace-shell {
+        height: calc(100vh - 98px);
+        min-height: 620px;
+        display: grid;
+        grid-template-columns: 250px minmax(0, 1fr) 320px;
+        gap: 12px;
+      }
+
+      .file-tree {
+        display: grid;
+        gap: 6px;
+        padding: 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+      }
+
+      .tree-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 30px;
+        border-radius: 6px;
+        padding: 0 8px;
+      }
+
+      .tree-row.active {
+        background: var(--blue-soft);
+        color: #1d4ed8;
+      }
+
+      .tree-row span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .work-pane {
+        min-width: 0;
+        display: grid;
+        grid-template-rows: auto auto minmax(0, 1fr);
+      }
+
+      .tab {
+        min-height: 32px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0 10px;
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .tab.active {
+        border-color: var(--blue);
+        background: var(--blue-soft);
+        color: #1d4ed8;
+      }
+
+      .stage {
+        display: none;
+        min-height: 0;
+      }
+
+      .stage.active {
+        display: block;
+        height: 100%;
+      }
+
+      .editor,
+      .diff,
+      .preview,
+      .agent-view {
+        height: 100%;
+        min-height: 430px;
+      }
+
+      .code {
+        margin: 0;
+        height: 100%;
+        overflow: auto;
+        border-radius: 0 0 var(--radius) var(--radius);
+        background: var(--code);
+        color: #d8e1ea;
+        padding: 14px;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .preview {
+        overflow: auto;
+        padding: 16px;
+        background: var(--surface);
+      }
+
+      .diff {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+
+      .diff-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+
+      .diff-grid {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .diff-side {
+        min-width: 0;
+        border-right: 1px solid var(--line);
+      }
+
+      .diff-side:last-child {
+        border-right: 0;
+      }
+
+      .diff-title {
+        height: 32px;
+        padding: 7px 10px;
+        background: #edf3fa;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .diff-code {
+        height: calc(100% - 32px);
+        overflow: auto;
+        margin: 0;
+        padding: 10px;
+        background: var(--code);
+        color: #d8e1ea;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .line-add {
+        display: block;
+        background: rgba(21, 128, 61, 0.2);
+      }
+
+      .line-del {
+        display: block;
+        background: rgba(194, 65, 12, 0.22);
+      }
+
+      .right-stack {
+        min-width: 0;
+        display: grid;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .checklist {
+        display: grid;
+        gap: 8px;
+      }
+
+      .check {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 9px;
+        background: var(--surface-2);
+        font-size: 13px;
+      }
+
+      .agent-view {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 12px;
+        overflow: auto;
+      }
+
+      .agent-column {
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: var(--surface-2);
+        padding: 12px;
+      }
+
+      .agent-column h3 {
+        margin-bottom: 8px;
+      }
+
+      .list {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 13px;
+      }
+
+      .list li {
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 9px;
+        background: var(--surface-2);
+      }
+
+      .version-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 14px;
+      }
+
+      .policy-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .policy {
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: var(--surface-2);
+        padding: 12px;
+      }
+
+      @media (max-width: 1180px) {
+        .app {
+          grid-template-columns: 190px minmax(0, 1fr);
+        }
+
+        .workspace-shell,
+        .layout-2,
+        .version-grid {
+          grid-template-columns: 1fr;
+          height: auto;
+        }
+
+        .workspace-shell {
+          min-height: 0;
+        }
+
+        .agent-view,
+        .policy-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <strong>Skill Hub</strong>
+          <span>单用户 Skill 文件包工作台</span>
+        </div>
+        <nav class="nav" aria-label="主导航">
+          <div class="nav-label">Core</div>
+          <button class="nav-btn active" data-page="skillCenter">Skill 中心</button>
+          <button class="nav-btn" data-page="workspace">文件工作区</button>
+        </nav>
+        <div class="sidebar-note">当前工作区：草稿、Diff、校验、发布、Agent View。</div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <input class="search" value="搜索 Skill、文件路径或版本号" aria-label="搜索" />
+          <div class="actions">
+            <button class="btn">导入文件包</button>
+            <button class="btn primary">新建 Skill</button>
+          </div>
+        </header>
+
+        <section class="page active" id="page-skillCenter">
+          <div class="page-head">
+            <div>
+              <h1>Skill 中心</h1>
+              <p class="subtle">本地 Skill 文件包、草稿差异、发布版本和 Agent 可见性。</p>
+            </div>
+            <div class="row-actions">
+              <button class="btn">全部</button>
+              <button class="btn">有草稿</button>
+              <button class="btn">Agent 可读</button>
+            </div>
+          </div>
+          <div class="layout-2">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Skill 列表</h2>
+                <span class="badge">3 skills</span>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Skill</th>
+                    <th>发布版本</th>
+                    <th>草稿</th>
+                    <th>Agent</th>
+                    <th>入口</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="selected">
+                    <td>
+                      <strong>spark-optimization</strong>
+                      <div class="subtle">Spark 作业调优说明、脚本和参考资料</div>
+                    </td>
+                    <td>v1.2.0</td>
+                    <td><span class="badge warn">2 files</span></td>
+                    <td><span class="badge good">readable</span></td>
+                    <td><button class="btn" data-open="workspace">打开工作区</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>incident-summary</strong>
+                      <div class="subtle">故障复盘摘要 Skill 文件包</div>
+                    </td>
+                    <td>v0.8.3</td>
+                    <td><span class="badge">clean</span></td>
+                    <td><span class="badge warn">restricted</span></td>
+                    <td><button class="btn" data-open="workspace">打开工作区</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>docx-review</strong>
+                      <div class="subtle">文档审阅 Skill，未发布草稿</div>
+                    </td>
+                    <td>-</td>
+                    <td><span class="badge warn">new draft</span></td>
+                    <td><span class="badge bad">disabled</span></td>
+                    <td><button class="btn" data-open="workspace">打开工作区</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <aside class="panel">
+              <div class="panel-head">
+                <h2>选中 Skill 摘要</h2>
+                <span class="badge good">Agent published read-only</span>
+              </div>
+              <div class="panel-body">
+                <div class="metric-grid">
+                  <div class="metric"><span>Current</span><strong>v1.2.0</strong></div>
+                  <div class="metric"><span>Draft</span><strong>2</strong></div>
+                  <div class="metric"><span>Agent</span><strong>Read</strong></div>
+                </div>
+                <ul class="list" style="margin-top: 12px">
+                  <li>
+                    <strong>事实来源</strong><br />`SKILL.md` 是摘要、Agent View
+                    和发布校验的核心来源。
+                  </li>
+                  <li>
+                    <strong>草稿差异</strong><br />`SKILL.md` 与 `references/shuffle.md`
+                    有未发布修改。
+                  </li>
+                  <li><strong>Agent 摘要</strong><br />Agent 只能读取已发布版本，草稿默认隐藏。</li>
+                </ul>
+                <div class="row-actions" style="margin-top: 12px">
+                  <button class="btn primary" data-open="workspace">打开工作区</button>
+                  <button class="btn" data-open="workspace">查看 Agent View</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-workspace">
+          <div class="page-head">
+            <div>
+              <h1>文件工作区</h1>
+              <p class="subtle">
+                三栏 Web IDE：左侧文件包，中间编辑/预览/Diff/Agent
+                View，右侧校验、版本和助手上下文。
+              </p>
+            </div>
+            <div class="row-actions">
+              <span class="pill warn" id="draftPill">Draft: 2 files</span>
+              <span class="pill warn" id="diffPill">Diff: not reviewed</span>
+              <span class="pill warn" id="validationPill">Validation: not run</span>
+              <span class="pill good">Agent: published read-only</span>
+            </div>
+          </div>
+
+          <div class="workspace-shell">
+            <aside class="panel">
+              <div class="panel-head">
+                <h2>文件树</h2>
+                <span class="badge warn">draft</span>
+              </div>
+              <div class="file-tree">
+                <div class="tree-row active">
+                  <span>SKILL.md</span><span class="badge warn">manual</span>
+                </div>
+                <div class="tree-row">
+                  <span>agents/openai.yaml</span><span class="badge">clean</span>
+                </div>
+                <div class="tree-row">
+                  <span>scripts/analyze.py</span><span class="badge">clean</span>
+                </div>
+                <div class="tree-row">
+                  <span>references/shuffle.md</span><span class="badge warn">assistant</span>
+                </div>
+                <div class="tree-row">
+                  <span>assets/spark-checklist.md</span><span class="badge">clean</span>
+                </div>
+              </div>
+            </aside>
+
+            <section class="panel work-pane">
+              <div class="panel-head">
+                <h2>SKILL.md</h2>
+                <div class="status-row">
+                  <span class="badge warn">draft differs</span>
+                  <span class="badge">draft hidden from agent</span>
+                </div>
+              </div>
+              <div class="panel-head">
+                <div class="tabs" role="tablist">
+                  <button class="tab active" data-stage="editor">编辑</button>
+                  <button class="tab" data-stage="preview">预览</button>
+                  <button class="tab" data-stage="diff">Diff</button>
+                  <button class="tab" data-stage="agent">Agent View</button>
+                </div>
+                <div class="row-actions">
+                  <button class="btn" id="openDiffBtn">查看 draft vs published Diff</button>
+                  <button class="btn" id="runValidationBtn">运行校验</button>
+                  <button class="btn primary" id="publishBtn" disabled>发布不可变版本</button>
+                </div>
+              </div>
+              <div class="stage active" id="stage-editor">
+                <pre class="code">
+---
+name: spark-optimization
+description: Optimize Apache Spark jobs with partitioning, shuffle tuning, and memory diagnostics.
+---
+
+# Spark Optimization
+
+Use this Skill when the user needs help improving Spark job performance.
+
+## Workflow
+
+1. Inspect data size, partition count, skew, shuffle stages, and executor memory.
+2. Suggest partitioning, cache, broadcast join, and shuffle tuning changes.
+3. Reference `references/shuffle.md` when explaining shuffle bottlenecks.
+
+Draft note: add a clearer warning for over-caching large DataFrames.</pre
+                >
+              </div>
+              <div class="stage" id="stage-preview">
+                <div class="preview">
+                  <h2>Spark Optimization</h2>
+                  <p>Use this Skill when the user needs help improving Spark job performance.</p>
+                  <ul>
+                    <li>
+                      Inspect data size, partition count, skew, shuffle stages, and executor memory.
+                    </li>
+                    <li>
+                      Suggest partitioning, cache, broadcast join, and shuffle tuning changes.
+                    </li>
+                    <li>Reference <code>references/shuffle.md</code> for shuffle bottlenecks.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="stage" id="stage-diff">
+                <div class="diff">
+                  <div class="diff-head">
+                    <strong>VS Code Web / Monaco DiffEditor: draft vs published</strong>
+                    <button class="btn" id="markDiffBtn">标记 Diff 已查看</button>
+                  </div>
+                  <div class="diff-grid">
+                    <div class="diff-side">
+                      <div class="diff-title">published v1.2.0</div>
+                      <pre class="diff-code">
+description: Optimize Apache Spark jobs with partitioning, caching, shuffle optimization, and memory tuning.
+
+## Workflow
+1. Inspect data size and partition count.
+2. Suggest partitioning and cache changes.</pre
+                      >
+                    </div>
+                    <div class="diff-side">
+                      <div class="diff-title">draft</div>
+                      <pre
+                        class="diff-code"
+                      ><span class="line-add">description: Optimize Apache Spark jobs with partitioning, shuffle tuning, and memory diagnostics.</span>
+
+## Workflow
+1. Inspect data size, partition count, skew, shuffle stages, and executor memory.
+<span class="line-add">2. Suggest partitioning, cache, broadcast join, and shuffle tuning changes.</span>
+<span class="line-add">3. Reference `references/shuffle.md` when explaining shuffle bottlenecks.</span></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="stage" id="stage-agent">
+                <div class="agent-view">
+                  <section class="agent-column">
+                    <h3>Draft Agent View preview</h3>
+                    <p class="subtle">只对用户可见；发布前 agent 读不到这些草稿内容。</p>
+                    <ul class="list">
+                      <li>
+                        <strong>Always Visible Metadata</strong><br />name, description from draft
+                        `SKILL.md`
+                      </li>
+                      <li>
+                        <strong>Loaded On Trigger</strong><br />draft body with shuffle diagnostics
+                        update
+                      </li>
+                      <li>
+                        <strong>Available Resources</strong><br />references/shuffle.md draft
+                        included
+                      </li>
+                    </ul>
+                  </section>
+                  <section class="agent-column">
+                    <h3>Published read-only baseline</h3>
+                    <p class="subtle">Agent 当前只能读取已发布 v1.2.0。</p>
+                    <ul class="list">
+                      <li>
+                        <strong>Always Visible Metadata</strong><br />published name and description
+                      </li>
+                      <li><strong>Loaded On Trigger</strong><br />published `SKILL.md` body</li>
+                      <li>
+                        <strong>Available Resources</strong><br />published resource list only
+                      </li>
+                    </ul>
+                  </section>
+                </div>
+              </div>
+            </section>
+
+            <aside class="right-stack">
+              <section class="panel">
+                <div class="panel-head"><h2>发布门禁</h2></div>
+                <div class="panel-body checklist">
+                  <div class="check">
+                    <span>草稿存在</span><span class="badge good">2 files</span>
+                  </div>
+                  <div class="check">
+                    <span>Diff 已查看</span><span class="badge warn" id="diffCheck">required</span>
+                  </div>
+                  <div class="check">
+                    <span>校验通过</span
+                    ><span class="badge warn" id="validationCheck">not run</span>
+                  </div>
+                  <div class="check">
+                    <span>用户确认</span><span class="badge">publish modal</span>
+                  </div>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="panel-head">
+                  <h2>版本上下文</h2>
+                  <button class="btn" data-open="workspace">比较回滚目标</button>
+                </div>
+                <div class="panel-body">
+                  <p class="subtle">
+                    当前发布指针：v1.2.0。发布会创建新的不可变版本；回滚比较和确认留在工作区右侧上下文内。
+                  </p>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="panel-head"><h2>助手上下文</h2></div>
+                <div class="panel-body">
+                  <ul class="list">
+                    <li>助手可根据用户授权写入草稿。</li>
+                    <li>本轮影响文件：`references/shuffle.md`。</li>
+                    <li>助手不能绕过 Diff、校验和发布确认。</li>
+                  </ul>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const pages = [...document.querySelectorAll('.page')];
+      const navButtons = [...document.querySelectorAll('.nav-btn')];
+      const stageTabs = [...document.querySelectorAll('[data-stage]')];
+      const stages = [...document.querySelectorAll('.stage')];
+      let diffReviewed = false;
+      let validationPassed = false;
+
+      function setPage(page) {
+        pages.forEach(node => node.classList.toggle('active', node.id === `page-${page}`));
+        navButtons.forEach(button =>
+          button.classList.toggle('active', button.dataset.page === page)
+        );
+      }
+
+      function setStage(stage) {
+        stageTabs.forEach(button =>
+          button.classList.toggle('active', button.dataset.stage === stage)
+        );
+        stages.forEach(node => node.classList.toggle('active', node.id === `stage-${stage}`));
+      }
+
+      function updateGate() {
+        document.getElementById('diffPill').textContent = diffReviewed
+          ? 'Diff: reviewed'
+          : 'Diff: not reviewed';
+        document.getElementById('diffPill').className = `pill ${diffReviewed ? 'good' : 'warn'}`;
+        document.getElementById('diffCheck').textContent = diffReviewed ? 'reviewed' : 'required';
+        document.getElementById('diffCheck').className = `badge ${diffReviewed ? 'good' : 'warn'}`;
+
+        document.getElementById('validationPill').textContent = validationPassed
+          ? 'Validation: passed'
+          : 'Validation: not run';
+        document.getElementById('validationPill').className =
+          `pill ${validationPassed ? 'good' : 'warn'}`;
+        document.getElementById('validationCheck').textContent = validationPassed
+          ? 'passed'
+          : 'not run';
+        document.getElementById('validationCheck').className =
+          `badge ${validationPassed ? 'good' : 'warn'}`;
+        document.getElementById('publishBtn').disabled = !(diffReviewed && validationPassed);
+      }
+
+      navButtons.forEach(button =>
+        button.addEventListener('click', () => setPage(button.dataset.page))
+      );
+      document.querySelectorAll('[data-open]').forEach(button => {
+        button.addEventListener('click', () => setPage(button.dataset.open));
+      });
+      stageTabs.forEach(button =>
+        button.addEventListener('click', () => setStage(button.dataset.stage))
+      );
+      document.getElementById('openDiffBtn').addEventListener('click', () => setStage('diff'));
+      document.getElementById('markDiffBtn').addEventListener('click', () => {
+        diffReviewed = true;
+        updateGate();
+      });
+      document.getElementById('runValidationBtn').addEventListener('click', () => {
+        validationPassed = true;
+        updateGate();
+      });
+      document.getElementById('publishBtn').addEventListener('click', () => {
+        document.getElementById('draftPill').textContent = 'Draft: clean';
+        document.getElementById('draftPill').className = 'pill good';
+      });
+    </script>
+  </body>
+</html>
