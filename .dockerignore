@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log
+.data
+.env
+.DS_Store
+coverage
+apps/web/dist
+apps/api/dist
+packages/shared/dist
+apps/web/.vite
+output/playwright
+.playwright-cli
+.git
+.codex

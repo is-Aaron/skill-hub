@@ -1,0 +1,14 @@
+node_modules
+dist
+.data
+.env
+.DS_Store
+coverage
+.playwright-cli
+output/playwright
+apps/web/.vite
+apps/web/dist
+apps/api/dist
+packages/shared/dist
+!self_docs/
+!self_docs/**

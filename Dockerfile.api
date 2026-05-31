@@ -1,0 +1,28 @@
+FROM node:18-alpine AS deps
+WORKDIR /app
+COPY package.json package-lock.json* ./
+COPY apps/api/package.json apps/api/package.json
+COPY apps/web/package.json apps/web/package.json
+COPY packages/shared/package.json packages/shared/package.json
+RUN npm ci --workspace @skill-hub/api --workspace @skill-hub/shared
+
+FROM deps AS build
+COPY tsconfig.base.json ./
+COPY apps/api apps/api
+COPY packages/shared packages/shared
+RUN npm run build -w @skill-hub/shared && npm run build -w @skill-hub/api
+
+FROM node:18-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV SKILL_DATA_FILE=/data/skill-hub.json
+COPY package.json package-lock.json* ./
+COPY apps/api/package.json apps/api/package.json
+COPY apps/web/package.json apps/web/package.json
+COPY packages/shared/package.json packages/shared/package.json
+RUN npm ci --omit=dev --workspace @skill-hub/api --workspace @skill-hub/shared
+COPY --from=build /app/apps/api/dist apps/api/dist
+COPY --from=build /app/packages/shared/dist packages/shared/dist
+EXPOSE 3000
+CMD ["node", "apps/api/dist/main.js"]

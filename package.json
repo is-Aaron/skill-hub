@@ -1,0 +1,55 @@
+{
+  "name": "skill-hub",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @skill-hub/shared && concurrently -n api,web -c cyan,magenta \"PORT=3101 npm run dev -w @skill-hub/api\" \"API_PROXY_TARGET=http://localhost:3101 npm run dev -w @skill-hub/web\"",
+    "build": "npm run build -w @skill-hub/shared && npm run build -w @skill-hub/api && npm run build -w @skill-hub/web",
+    "typecheck": "npm run build -w @skill-hub/shared && npm run typecheck -w @skill-hub/api && npm run typecheck -w @skill-hub/web",
+    "lint": "eslint apps/api apps/web packages/shared eslint.config.mjs && prettier --check .",
+    "format": "eslint --fix apps/api apps/web packages/shared eslint.config.mjs && prettier --write .",
+    "smoke": "npm run build",
+    "verify": "npm run lint && npm run build && npm test && npm run docker:config",
+    "test": "npm run test:structure && npm run test:contracts && npm run test:hooks",
+    "test:structure": "node scripts/structure-smoke.cjs",
+    "test:contracts": "npm run build -w @skill-hub/shared && npm run build -w @skill-hub/api && node scripts/contract-smoke.cjs",
+    "test:hooks": "node .codex/hooks/test_stop_hook.mjs",
+    "smoke:local": "node scripts/local-dev-smoke.cjs",
+    "docker:config": "docker compose config",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.0.1",
+    "@commitlint/config-conventional": "^21.0.1",
+    "@eslint/js": "^9.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "concurrently": "8.2.2",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-react": "^4.0.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-simple-import-sort": "^13.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.0.5",
+    "prettier": "^3.0.0",
+    "typescript": "5.4.5"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=18.13.0"
+  }
+}
